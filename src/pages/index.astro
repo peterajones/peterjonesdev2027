@@ -3,249 +3,349 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Banner from "../components/Banner.astro";
 ---
 
-<BaseLayout title="Peter Jones | Homepage">
-  <Banner src="/images/banners/CanadianFlagReflection.jpg" />
-  <div class="content fade-in visible">
-    <h1 style="display:none">Home Page</h1>
+<BaseLayout
+  title="Peter Jones | Homepage"
+  description="Peter Jones — a retired developer in Toronto who now builds with AI."
+>
+  <Banner src="/images/banners/CanadianFlagReflection.jpg" alt="The Canadian flag reflected in a glass building" />
+  <div class="content fade-in visible home">
+    <div class="home-inner">
+      <section class="welcome">
+        <p class="eyebrow">Welcome</p>
+        <h1>Building things I never thought I could.</h1>
+        <p>
+          I'm a retired developer in Toronto with decades of experience in web
+          technologies. I've watched the tools change many times over the
+          years, and I've enjoyed keeping up with them.
+        </p>
+        <p>
+          These days I build with AI, and it has changed what I can take on.
+          Working with it, I've made things I never thought I could build on
+          my own: a cruise finder that understands plain English, a check-in
+          service that alerts people automatically, and an iPhone app in the
+          App Store in several languages. This site is one of those
+          experiments too.
+        </p>
+      </section>
 
-    <section class="section section-one">
-      <h2>Welcome</h2>
-      <p>Thank you for visiting my website.</p>
-      <p>
-        I am a Front End Web Developer in Toronto and I have been building
-        websites for more than 10 years. My background is making websites with
-        HTML, CSS and JavaScript from Photoshop mockups. I have worked with PHP,
-        mySql, Wordpress, jQuery and many other technologies. When mobile
-        devices arrived, I learned responsive web design with fluid grids as
-        well as the importance of web standards, cross browser compatibility and
-        accessibility.
-      </p>
-      <p>
-        With the arrival of task managers such as Gulp and Grunt, minifying CSS
-        and Javascript as well as optimizing images was no longer a chore and
-        the benefits of faster load times became obvious using these techniques.
-        Flexbox and CSS Grid gave us the ability to design web pages in ways
-        that we could never have imagined. At any rate, the industry has moved
-        on and new technologies have appeared, and so has the way sites like
-        this one get built.
-      </p>
-      <p>
-        Staying on top of the latest technologies and techniques is challenging
-        but I want to keep building websites using the latest and greatest. This
-        site is built with Astro — content ships as plain static HTML, and React
-        is used only for the handful of pages that are genuinely interactive.
-      </p>
-    </section>
-    <section class="section section-two">
-      <div class="left">
-        <h3>So what&apos;s here?</h3>
-        <p>
-          Most of this site is static — the content doesn't change per visitor,
-          so it's rendered once at build time instead of shipping a JavaScript
-          framework to reconstruct it in your browser.
-        </p>
-        <p>
-          The interactive project demos under <a href="/projects">Projects</a>
-          are still built with React, but each one loads independently, only on the
-          page that needs it — the homepage you're reading right now ships no framework
-          JavaScript at all.
-        </p>
-        <p>
-          I have tried to explain more on this in the Code Snippets Section.
-        </p>
-      </div>
-      <div class="right"></div>
-    </section>
-    <section class="section section-three">
-      <div class="left"></div>
-      <div class="right">
-        <h3>Code Snippets Section</h3>
-        <p>
-          In this section I have converted some past side projects written in
-          HTML, CSS and Javascript.
-        </p>
-        <p>
-          The original code is shown in the syntax highlighting sections -
-          usually one section for each. For the syntax highlighting I used Prism
-          which is a lightweight, extensible syntax highlighter. Check out the <a
-            href="https://prismjs.com/"
-            target="_new">Prism website</a
-          > to learn more.
-        </p>
-        <p>
-          If you want to see how the original snippets worked, you can
-          copy/paste from the snippets into separate files (i.e. index.html,
-          styles.css and scripts.js) and run them in a browser.
-        </p>
-        <p>
-          There is a short explanation as to what was required to convert the
-          snippet for use with React at the top of each snippet&apos;s page.
-        </p>
-      </div>
-    </section>
-    <section class="section section-four">
-      <div class="left">
-        <h3>News Feeds Section</h3>
-        <p>I have always added a news feeds section to my site.</p>
-        <p>
-          In React we can use the <code>Fetch API</code> to pull data and display
-          it on our site.
-        </p>
-        <p>
-          For the news feed on this site I'm pulling RSS feeds from independent
-          Canadian outlets like <a href="https://www.readtheline.ca/" target="_new"
-            >The Line</a
-          > and <a href="https://www.westernstandard.news/" target="_new"
-            >Western Standard</a
-          >. Since RSS feeds don't allow cross-origin requests from the browser, a
-          small server endpoint on this site proxies each feed.
-        </p>
-      </div>
-      <div class="right"></div>
-    </section>
-    <section class="section section-five">
-      <div class="left"></div>
-      <div class="right">
-        <h3>Contact Form Section</h3>
-        <p>Every website should have a contact form, even a simple one.</p>
-        <p>
-          This site is self-hosted, so the contact form posts to a small API
-          endpoint on this same server rather than relying on a third-party
-          forms service.
-        </p>
-        <p>
-          Go ahead - <a href="/contact">send me a message</a>. I promise to get
-          back to you.
-        </p>
-      </div>
-    </section>
+      <section class="building" aria-labelledby="building-heading">
+        <h2 id="building-heading">What I've been building</h2>
+        <p class="lede">Three projects made with AI over the past year.</p>
+        <div class="cards">
+          <article class="card">
+            <img
+              class="shot"
+              src="/images/projects/ai-cruises.jpg"
+              alt="AI Cruises search page with cruise results"
+              width="1280"
+              height="800"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3>AI Cruises</h3>
+              <p>
+                Describe the cruise you have in mind, like "a week in Alaska
+                with a balcony under $2,000", and it finds matching sailings
+                from six cruise lines. The AI has one job: turning your
+                sentence into a search.
+              </p>
+              <p class="note">A personal project, so the app itself is private.</p>
+              <a class="text-link" href="https://github.com/peterajones/ai-cruises" target="_blank" rel="noopener">
+                Read the code on GitHub <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img
+              class="shot"
+              src="/images/projects/dms.jpg"
+              alt="Dead Man's Switch home page with its beta invitation form"
+              width="1280"
+              height="800"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <div class="title-row">
+                <h3>Dead Man's Switch</h3>
+                <span class="tag">Beta</span>
+              </div>
+              <p>
+                You check in on a schedule. If you miss a check-in, it lets the
+                people you choose know by email, text message and phone
+                notification.
+              </p>
+              <p class="note">In private beta, and free to try.</p>
+              <a class="button" href="https://deadmansswitch.cloud" target="_blank" rel="noopener">
+                Request a beta invite
+              </a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="phone-frame">
+              <img
+                src="/images/projects/pocket-scanner.png"
+                alt="Pocket Scanner's library of scanned documents on an iPhone"
+                width="368"
+                height="800"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <h3>Pocket Scanner</h3>
+              <p>
+                An iPhone app that turns paper into searchable PDFs, saved to
+                your own iCloud Drive. No accounts, no ads, no subscription.
+              </p>
+              <p class="note">In the App Store, in six languages.</p>
+              <a class="text-link" href="https://apps.apple.com/app/pocket-scanner/id6773036432" target="_blank" rel="noopener">
+                See it on the App Store <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="split">
+        <img
+          class="photo"
+          src="/images/banners/Keyboard.jpg"
+          alt="A laptop keyboard"
+          loading="lazy"
+        />
+        <div class="split-text">
+          <h2>Early experiments</h2>
+          <p>
+            Before AI, I built small things by hand: a clock, a password
+            generator, a weather widget. They're still here, with the original
+            code, if you'd like a look back.
+          </p>
+          <a class="text-link" href="/projects">See the early experiments <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="split split-reverse">
+        <div class="split-text">
+          <h2>Say hello</h2>
+          <p>
+            Curious about one of these projects, or about building with AI?
+            Send me a message. I promise to get back to you.
+          </p>
+          <a class="button" href="/contact">Send me a message</a>
+        </div>
+        <img
+          class="photo"
+          src="/images/banners/People.jpg"
+          alt="Silhouettes of a group of people"
+          loading="lazy"
+        />
+      </section>
+    </div>
   </div>
 </BaseLayout>
 
 <style>
-  /* Scoped to the five named homepage sections below, rather than a bare */
-  /* `section {}` selector, which applied site-wide to every <section> on */
-  /* every page (e.g. each project's CodeBlocks <section class="code">). */
-  /* Currently harmless in practice — 1.5 matches the syntax highlighter's */
-  /* own inline line-height, which wins regardless — but scoped on */
-  /* principle, to avoid that class of leak. */
-  .section-one,
-  .section-two,
-  .section-three,
-  .section-four,
-  .section-five {
-    line-height: 1.5;
+  /* The homepage runs full width (the shared .content caps pages at 80vw) so
+     its background reaches the edges; .home-inner sets the content width. */
+  .home {
+    max-width: none;
+    /* .content sits 80px down; the banner ends at 60px. Matching it closes
+       the 20px strip of plain page colour between the banner and this page. */
+    top: 60px;
+    padding: 0 24px;
+    background-color: var(--color-home-bg);
+    color: var(--color-text);
+    line-height: 1.65;
   }
-  .section-one {
-    background-color: transparent;
-    margin-bottom: 40px;
+  /* 80% of the window, as the old homepage was, with no upper limit; the
+     full width below 1024px, where .content also lets go of its 80%. */
+  .home-inner {
+    max-width: 80vw;
+    margin: 0 auto;
+    @media (max-width: 1024px) {
+      max-width: none;
+    }
   }
-  .left {
-    width: 50%;
+  .home h1,
+  .home h2,
+  .home h3 {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 600;
+    color: var(--color-text);
   }
-  .right {
-    width: 50%;
-  }
-  .section-two {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .section-two .left {
-    padding: 60px;
-    min-height: 400px;
-  }
-  .section-two .right {
-    background-image: url('/images/banners/WebDev.jpg');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: top center;
-    min-height: 200px;
-    height: auto;
-  }
-  .section-three {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .section-three .left {
-    background-image: url('/images/banners/Keyboard.jpg');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: top center;
-    min-height: 200px;
-  }
-  .section-three .right {
-    padding: 60px;
-    min-height: 400px;
-  }
-  .section-four {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .section-four .left {
-    padding: 60px;
-    min-height: 400px;
-  }
-  .section-four .right {
-    background-image: url('/images/banners/News.jpg');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: top center;
-    min-height: 200px;
-    height: auto;
-  }
-  .section-five {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-bottom: 40px;
-  }
-  .section-five .left {
-    background-image: url('/images/banners/People.jpg');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: top center;
-    min-height: 200px;
-    height: auto;
-  }
-  .section-five .right {
-    padding: 60px;
-    min-height: 400px;
+  .home p {
+    padding: 0;
+    font-weight: 400;
   }
 
-  @media only screen and (max-width: 1024px) {
-    .left {
-      width: 100%;
-    }
-    .right {
-      width: 100%;
-    }
-    .section-one {
-      padding: 10px;
-    }
-    .section-two {
-      flex-direction: column-reverse;
-    }
-    .section-two .left {
-      padding: 10px;
-      min-height: 200px;
-    }
-    .section-three .right {
-      padding: 10px;
-      min-height: 200px;
-    }
-    .section-four {
-      flex-direction: column-reverse;
-    }
-    .section-four .left {
-      padding: 10px;
-      min-height: 200px;
-    }
-    .section-five .right {
-      padding: 10px;
-      min-height: 200px;
-    }
+  .welcome {
+    padding: 72px 0 56px;
+  }
+  .eyebrow {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-home-accent);
+  }
+  .welcome h1 {
+    margin: 0 0 28px;
+    font-size: clamp(32px, 5vw, 44px);
+    line-height: 1.2;
+  }
+  .welcome p:not(.eyebrow) {
+    margin: 0 0 20px;
+    font-size: 19px;
+  }
+
+  .building {
+    padding: 24px 0 80px;
+  }
+  .building h2 {
+    margin: 0 0 8px;
+    font-size: 34px;
+  }
+  .lede {
+    margin: 0 0 36px;
+    color: var(--color-home-muted);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--color-home-card);
+    border: 1px solid var(--color-home-border);
+    border-radius: 14px;
+  }
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+  }
+  .phone-frame {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: var(--color-home-slot);
+  }
+  .phone-frame img {
+    display: block;
+    width: auto;
+    height: 92%;
+  }
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 12px;
+    padding: 24px;
+  }
+  .card-body h3 {
+    margin: 0;
+    font-size: 24px;
+  }
+  .card-body p {
+    margin: 0;
+    font-size: 16px;
+  }
+  .card-body .note {
+    font-size: 14px;
+    color: var(--color-home-muted);
+  }
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .tag {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background-color: var(--color-home-tag-bg);
+    color: var(--color-home-tag-text);
+  }
+
+  .text-link {
+    margin-top: auto;
+    align-self: flex-start;
+    padding: 12px 0;
+    font-weight: 500;
+    color: var(--color-home-accent);
+    text-decoration: none;
+  }
+  /* No underline: the amber arrow marks these as links, and nudges right on
+     hover or keyboard focus. */
+  .arrow {
+    display: inline-block;
+    margin-left: 4px;
+    font-weight: 700;
+    color: var(--color-home-amber);
+    transition: transform 0.2s ease;
+  }
+  .text-link:hover .arrow,
+  .text-link:focus-visible .arrow {
+    transform: translateX(4px);
+  }
+  .button {
+    margin-top: auto;
+    align-self: flex-start;
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 500;
+    text-decoration: none;
+    background-color: var(--color-home-button-bg);
+    color: var(--color-home-button-text);
+  }
+  .button:hover {
+    opacity: 0.85;
+  }
+
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+    padding: 56px 0;
+    border-top: 1px solid var(--color-home-border);
+  }
+  .split-reverse {
+    flex-wrap: wrap-reverse;
+    padding-bottom: 88px;
+  }
+  .photo {
+    flex: 1 1 320px;
+    min-width: 0;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 14px;
+  }
+  .split-text {
+    flex: 1 1 380px;
+    min-width: 0;
+  }
+  .split-text h2 {
+    margin: 0 0 16px;
+    font-size: 30px;
+  }
+  .split-text p {
+    margin: 0 0 20px;
   }
 </style>

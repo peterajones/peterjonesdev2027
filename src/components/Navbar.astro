@@ -6,7 +6,7 @@ import { getCollection, render } from 'astro:content';
 // so it is compared exactly. The home page has no nav link of its own — the
 // logo is the way back — so nothing is marked there.
 const navLinks = [
-  { href: '/projects', label: 'Projects' },
+  { href: '/projects', label: 'Experiments' },
   { href: '/blog', label: 'Blog' },
   { href: '/news', label: 'News' },
   { href: '/contact', label: 'Contact' },
@@ -44,21 +44,9 @@ const updates = await Promise.all(
 <nav class="nav">
   <div class="navContent">
     <div class="logo">
-      <a href="/">
-        <img
-          class="logo-light"
-          src="/images/my-logo.png"
-          alt="logo"
-          width="224"
-          height="60"
-        />
-        <img
-          class="logo-dark"
-          src="/images/my-logo-dark.png"
-          alt="logo"
-          width="224"
-          height="60"
-        />
+      <a href="/" class="logo-text">
+        <span class="logo-name">Peter Jones</span>
+        <span class="logo-tagline">AI builder</span>
       </a>
     </div>
     <div class="topNavLinks">
@@ -187,7 +175,8 @@ const updates = await Promise.all(
 
   .navContent {
     position: relative;
-    width: min(80vw, 1200px);
+    /* 80% of the window with no cap, matching the homepage content. */
+    width: 80vw;
     /* Fill the bar so align-items centres the row in it, now that the logo is
        shorter than the bar on phones. */
     height: 100%;
@@ -273,27 +262,29 @@ const updates = await Promise.all(
     margin-left: -12px;
   }
 
-  /* Both logos share the same box; only which one shows changes with theme.
-     height: auto keeps the 224×60 image in proportion. With only the width
-     capped, the height="60" attribute held it at 60px and squashed it.
-     The percentage in max-width is what lets the logo give ground: an image
-     with a percentage max-width counts as shrinkable in flex layout, so when
-     the links need the room the logo narrows instead of pushing them off the
-     right edge. Each breakpoint below only lowers the cap. */
-  .logo img {
-    position: relative;
-    max-width: min(224px, 100%);
-    height: auto;
-    right: 50px;
+  /* The logo is text now (December 2026): the name in the homepage's serif,
+     a tagline under it. min-width: 0 lets it give ground to the links on
+     narrow screens instead of pushing them off the right edge. */
+  .logo {
+    min-width: 0;
   }
-  .logo-dark {
-    display: none;
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--color-text);
   }
-  :global([data-theme="dark"]) .logo-light {
-    display: none;
+  .logo-name {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.05;
+    white-space: nowrap;
   }
-  :global([data-theme="dark"]) .logo-dark {
-    display: inline;
+  .logo-tagline {
+    font-size: 17px;
+    line-height: 1.2;
+    color: var(--color-text-muted);
   }
   .icon-moon {
     display: none;
@@ -418,9 +409,11 @@ const updates = await Promise.all(
       gap: 10px;
       font-size: 0.85rem;
     }
-    .logo img {
-      max-width: min(140px, 100%);
-      right: 0;
+    .logo-name {
+      font-size: 19px;
+    }
+    .logo-tagline {
+      font-size: 11px;
     }
     .faIcon {
       margin-left: 6px;
@@ -443,8 +436,11 @@ const updates = await Promise.all(
     .topNavLinks a[aria-current="page"] {
       font-weight: 500;
     }
-    .logo img {
-      max-width: min(120px, 100%);
+    .logo-name {
+      font-size: 16px;
+    }
+    .logo-tagline {
+      font-size: 10px;
     }
     .faIcon {
       margin-left: 2px;

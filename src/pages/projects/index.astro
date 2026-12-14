@@ -5,11 +5,12 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import { projects } from '../../config/projects';
 ---
 
-<BaseLayout title="Peter Jones | Projects">
+<BaseLayout title="Peter Jones | Early experiments">
   <Banner src="/images/banners/Keyboard.jpg" />
   <div class="content" style="min-height: 2000px">
     <div class="fade-in visible">
-      <h1 class="projects page">Projects</h1>
+      <h1 class="projects page">Early experiments</h1>
+      <p class="page">Small things I built by hand before AI, with their original code.</p>
       <ul class="items-container">
         {projects.map((project) => <ProjectCard project={project} />)}
       </ul>

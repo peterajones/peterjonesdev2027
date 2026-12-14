@@ -66,6 +66,22 @@
 	--color-slice: light-dark(silver, dimgrey);
 	--color-switch-border: light-dark(rgba(97, 96, 96, 0.6), #f4f4f4);
 
+	/* Homepage (December 2026 redesign): plain white in light mode, with the
+	   site's amber. Amber text is too faint on white to read, so in light mode
+	   links are dark with an amber underline, and buttons are amber with dark
+	   text in both themes. */
+	--color-home-bg: light-dark(#ffffff, #333333);
+	--color-home-card: light-dark(#ffffff, #3d3d3d);
+	--color-home-border: light-dark(#e4e4e7, #505050);
+	--color-home-slot: light-dark(#f2f2f4, #4a4a4a);
+	--color-home-muted: light-dark(#5a5a60, #c4bcb2);
+	--color-home-accent: light-dark(#1c1c1e, #ffa804);
+	--color-home-amber: #ffa804;
+	--color-home-button-bg: #ffa804;
+	--color-home-button-text: #1f1a14;
+	--color-home-tag-bg: light-dark(#fff0d6, #4a3a22);
+	--color-home-tag-text: light-dark(#7a3e06, #f8c46c);
+
 	/* Weather app */
 	--color-weather-bg: light-dark(rgba(19, 146, 180, 0.25), rgba(0, 201, 255, 0.75));
 	--color-weather-text: light-dark(rgba(56, 56, 57, 0.85), #f4f4f4);
