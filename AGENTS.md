@@ -96,7 +96,9 @@ asserting `scrollWidth === clientWidth` at 390px and 320px. It covers the six
 routes that used to overflow; add a route whenever a fix touches its width.
 320px is the narrowest width supported: no phone in use is narrower. The fixed header can't widen the document,
 so that check can't see it; the same file measures the nav's own links and
-icons, and the logo's aspect ratio, at six phone widths.
+icons, and that the text logo isn't clipped at the left edge, at six phone
+widths. `tests/homepage-a11y.spec.ts` checks the homepage's alt text, link
+names and heading order (desktop project only).
 
 The suite only captures each page at rest — no hover, no open panels or modals,
 no typed input. Those states need a computed-style check or a browser pass;
