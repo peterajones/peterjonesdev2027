@@ -79,8 +79,6 @@
 	--color-home-amber: #ffa804;
 	--color-home-button-bg: #ffa804;
 	--color-home-button-text: #1f1a14;
-	--color-home-tag-bg: light-dark(#fff0d6, #4a3a22);
-	--color-home-tag-text: light-dark(#7a3e06, #f8c46c);
 
 	/* Weather app */
 	--color-weather-bg: light-dark(rgba(19, 146, 180, 0.25), rgba(0, 201, 255, 0.75));

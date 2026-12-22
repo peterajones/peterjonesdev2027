@@ -60,24 +60,21 @@ import Banner from "../components/Banner.astro";
             <img
               class="shot"
               src="/images/projects/dms.jpg"
-              alt="Dead Man's Switch home page with its beta invitation form"
+              alt="Dead Man's Switch home page with its Get in touch section"
               width="1280"
               height="800"
               loading="lazy"
             />
             <div class="card-body">
-              <div class="title-row">
-                <h3>Dead Man's Switch</h3>
-                <span class="tag">Beta</span>
-              </div>
+              <h3>Dead Man's Switch</h3>
               <p>
                 You check in on a schedule. If you miss a check-in, it lets the
                 people you choose know by email, text message and phone
                 notification.
               </p>
-              <p class="note">In private beta, and free to try.</p>
-              <a class="button" href="https://deadmansswitch.cloud" target="_blank" rel="noopener">
-                Request a beta invite
+              <p class="note">A one-person project. Interested in using it? Get in touch.</p>
+              <a class="text-link" href="https://deadmansswitch.cloud" target="_blank" rel="noopener">
+                Visit the website <span class="arrow" aria-hidden="true">→</span>
               </a>
             </div>
           </article>
@@ -263,22 +260,6 @@ import Banner from "../components/Banner.astro";
   .card-body .note {
     font-size: 14px;
     color: var(--color-home-muted);
-  }
-  .title-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-  }
-  .tag {
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    background-color: var(--color-home-tag-bg);
-    color: var(--color-home-tag-text);
   }
 
   .text-link {
