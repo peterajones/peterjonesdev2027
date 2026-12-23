@@ -58,6 +58,12 @@
 .newsfeedHeader > img {
 	max-width: 100%;
 }
-.newsfeedHeader h2 {
+/* The feed's name is the page's <h1> and each item an <h2> (audit #10), at
+   the sizes they had as <h2> and <h3>. */
+.newsfeedHeader h1 {
 	margin-left: 30px;
+	font-size: 2.368593037rem;
+}
+.itemHeading {
+	font-size: 1.776889rem;
 }

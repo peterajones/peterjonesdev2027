@@ -12,8 +12,8 @@ export default function Clock() {
   }, []);
 
   return (
-    <h3>
+    <h2 className={styles.heading}>
       <span className={`${styles.clock} ${styles.fadeInText}`}>The time is: {time}</span>
-    </h3>
+    </h2>
   );
 }

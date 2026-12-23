@@ -48,7 +48,7 @@ export default function WeatherAppWidget() {
             sign up and get an API key and there are some restrictions as to the number of
             calls to the API per day, but for a small app like this one it is not an issue.
           </p>
-          <h4>How does this work?</h4>
+          <h2>How does this work?</h2>
           <p>
             The Google Places API is pretty easy to set up and use. You should be careful to
             add options (i.e. cities only) to restrict the amount of data being returned and

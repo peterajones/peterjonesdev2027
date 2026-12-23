@@ -17,7 +17,8 @@
 	text-align: left;
 	min-height: 150px;
 }
-.weatherContainer h1 {
+/* Headings sit under the page's <h1>: title h2, city h3, forecast h4. */
+.weatherContainer h2 {
 	font-size: 1.8rem;
 	color: var(--color-weather-text) !important;
 	transition: color 0.25s ease-in-out;
@@ -27,7 +28,7 @@ span.tagline {
 	font-style: italic;
 	font-weight: 400;
 }
-.weatherOutput > h2 {
+.weatherOutput > h3 {
 	color: var(--color-weather-text);
 	font-size: 1.5em;
 	line-height: 2.5;

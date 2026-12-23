@@ -69,7 +69,7 @@ export default function WeatherApp() {
   if (!mounted) {
     return (
       <div className={styles.weatherContainer}>
-        <h1>Loading Weather App...</h1>
+        <h2>Loading Weather App...</h2>
       </div>
     );
   }
@@ -200,7 +200,7 @@ export default function WeatherApp() {
       const weatherOutput = document.getElementsByClassName('weatherOutput')[0];
       if (!weatherOutput) return;
       weatherOutput.innerHTML += `
-    <h2>${data.name}, ${data.sys.country}</h2>
+    <h3>${data.name}, ${data.sys.country}</h3>
     <p class="${styles.dateTime}">
       ${days[date.getDay()]}
       ${date.getDate()}
@@ -280,9 +280,9 @@ export default function WeatherApp() {
 
   return (
     <div className={styles.weatherContainer}>
-      <h1>
+      <h2>
         Weather App <span className={styles.tagline}>with 5 day forecast</span>
-      </h1>
+      </h2>
       <div className={styles.searchSection}>
         {/* A form, so Enter in the input searches as the Go button does. */}
         <form

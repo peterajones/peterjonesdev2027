@@ -170,7 +170,7 @@ export default function NewsFeed({ slug, pageTitle, image, src }: Props) {
     <div className="feeds-container content">
       <div className={styles.newsfeedHeader}>
         <img src={image} alt="news" width={100} height={100} />
-        <h2>{pageTitle}</h2>
+        <h1>{pageTitle}</h1>
       </div>
 
       {error && <p>Sorry, this feed couldn't be loaded right now.</p>}
@@ -178,11 +178,11 @@ export default function NewsFeed({ slug, pageTitle, image, src }: Props) {
 
       {items?.map((item) => (
         <article key={item.link}>
-          <h3>
+          <h2 className={styles.itemHeading}>
             <a href={item.link} className={styles.title} target="_new" rel="noreferrer">
               {item.title}
             </a>
-          </h3>
+          </h2>
           <p>
             <span className={styles.pubData}>{item.pubDate}</span>
             {item.thumbnail && (

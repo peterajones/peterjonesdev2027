@@ -90,7 +90,7 @@ for (const theme of ['light', 'dark'] as const) {
 
     test('weather: every piece of text in the results', async ({ page }) => {
       await weatherPage(page, true);
-      await expect(page.locator('.weatherOutput h2')).toBeVisible();
+      await expect(page.locator('.weatherOutput h3')).toBeVisible();
       const widget = page.locator('[class*=weatherContainer]');
       const texts = widget.locator('h1, h2, h4, p, span, a, [class*=day], [class*=temps]').filter({ hasText: /\S/ });
       const count = await texts.count();

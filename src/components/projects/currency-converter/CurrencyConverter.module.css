@@ -22,7 +22,7 @@
 		text-align: center;
 		padding: 1.4rem;
 
-		h1 {
+		h2 {
 			font-size: 2.25rem;
 			color: #ffffff;
 		}
@@ -322,7 +322,7 @@
 			height: calc(100vh - 83px - 34px - 51px);
 		}
 
-		.currencyHeader h1 {
+		.currencyHeader h2 {
 			font-size: 2rem;
 		}
 
@@ -363,4 +363,9 @@
 			top: 0.65rem;
 		}
 	}
+}
+
+/* The loading title was an <h1>; it keeps that size as the widget's <h2>. */
+.loading {
+	font-size: 3.1573345183rem;
 }

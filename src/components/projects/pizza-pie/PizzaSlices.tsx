@@ -57,7 +57,7 @@ export default function PizzaSlices() {
 
   return (
     <>
-      <h1 style={{ marginBottom: '0', fontSize: '1.6rem' }}>Grab a slice!</h1>
+      <h2 style={{ marginBottom: '0', fontSize: '1.6rem' }}>Grab a slice!</h2>
       <p style={{ marginTop: '0' }}>
         {howMany}
       </p>

@@ -23,7 +23,7 @@ export default function PasswordGeneratorWidget() {
       <div className="code-content">
         <div className={description.open ? 'code-description-open' : 'code-description-closed'} {...description.panelProps}>
           <br />
-          <h4>What does this do?</h4>
+          <h2>What does this do?</h2>
           <p>
             Set the length of the password that you want to generate and then toggle the
             characters you want in the password (Uppercase letters, Lowercase letters,

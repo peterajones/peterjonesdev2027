@@ -27,3 +27,8 @@
 		opacity: 1;
 	}
 }
+
+/* An <h2> under the page's <h1> (was an <h3>), at the <h3> size. */
+.heading {
+	font-size: 1.776889rem;
+}

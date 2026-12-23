@@ -80,6 +80,11 @@ section.code pre:focus-visible {
 	font-style: italic;
 	transition: background-color 0.25s ease-in;
 }
+/* The description panels' headings are <h2>s under the page's <h1>, at the
+   <h4> size they had (audit #10). */
+.code-content h2 {
+	font-size: 1.333rem;
+}
 .stage h1 {
 	color: var(--color-text);
 	transition: color 0.25s ease-in;

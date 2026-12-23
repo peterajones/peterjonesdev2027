@@ -204,7 +204,7 @@ export default function CurrencyConverter() {
     return (
       <div className={styles.cc}>
         <div className={styles.currencyContainer}>
-          <h1>Loading Currency Converter...</h1>
+          <h2 className={styles.loading}>Loading Currency Converter...</h2>
         </div>
       </div>
     );
@@ -214,7 +214,7 @@ export default function CurrencyConverter() {
     <div className={styles.cc}>
       <div className={styles.currencyContainer}>
         <div className={styles.currencyHeader}>
-          <h1>Currency Converter</h1>
+          <h2>Currency Converter</h2>
         </div>
         <div className={styles.currencyDate}>
           <span

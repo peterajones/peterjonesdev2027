@@ -14,7 +14,7 @@ export default function Checkboxes() {
       <h2>Converting checkboxes to switches</h2>
       <div className={styles.formsWrapper}>
         <form action="GET" className={styles.form1}>
-          <h4 className={styles.checkboxGroup}>Conventional checkboxes</h4>
+          <h3 className={styles.checkboxGroup}>Conventional checkboxes</h3>
           <div className={styles.checkboxes}>
             <label className={styles.checkboxLabel}>
               <input
@@ -49,7 +49,7 @@ export default function Checkboxes() {
           </div>
         </form>
         <form action="GET" className={styles.form2}>
-          <h4 className={styles.checkboxGroup}>Styled checkboxes</h4>
+          <h3 className={styles.checkboxGroup}>Styled checkboxes</h3>
           <div className={styles.switches}>
             <label htmlFor="newsletter-2">
               <input

@@ -63,10 +63,13 @@ const {
     <slot name="head" />
   </head>
   <body>
+    {/* First thing Tab reaches: jumps past the navbar. tabindex="-1" on
+        <main> lets it take focus, so the next Tab starts inside the page. */}
+    <a class="skip-link" href="#main">Skip to content</a>
     <Navbar />
-    <div class="wrapper">
+    <main id="main" class="wrapper" tabindex="-1">
       <slot />
-    </div>
+    </main>
     <Footer />
   </body>
 </html>

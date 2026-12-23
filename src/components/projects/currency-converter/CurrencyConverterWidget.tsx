@@ -41,7 +41,7 @@ export default function CurrencyConverterWidget() {
             to sign up and get an API key. There are some restrictions on the number of
             calls per day, but for a small app like this one it is not an issue.
           </p>
-          <h4>How does this work?</h4>
+          <h2>How does this work?</h2>
           <p>
             The currency converter allows you to build your own custom list of currencies
             to compare. You can add and remove currencies from your list, and the app will
