@@ -166,11 +166,39 @@ li.pageNum:hover {
 	background-color: var(--color-page-num-hover-bg);
 	color: var(--color-page-num-hover-text);
 }
-li.pageNum span {
+/* Clips the button's oversized ::before (below) to this box. */
+li.pageNum {
+	overflow: hidden;
+}
+/* The button takes over from the <span> that used to hold the number: same
+   offset, colour and weight, with the browser's button chrome removed. */
+li.pageNum button {
 	position: relative;
 	top: -5px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
 	color: var(--color-page-num-text);
 	font-weight: 500;
+	cursor: pointer;
+}
+/* Makes the whole box clickable, as the <li> was: larger than any page box,
+   then clipped to it by the <li>'s overflow, so it never depends on where
+   the font puts the digit. */
+li.pageNum button::before {
+	content: "";
+	position: absolute;
+	inset: -50px;
+}
+/* Ring the whole box rather than the bare digit. */
+li.pageNum button:focus-visible {
+	outline: none;
+}
+li.pageNum:has(button:focus-visible) {
+	outline: 2px solid var(--color-link-hover);
+	outline-offset: 3px;
 }
 li.pageNum.active {
 	background-color: darkgreen;
@@ -178,10 +206,10 @@ li.pageNum.active {
 li.pageNum.active:hover {
 	background-color: var(--color-page-num-active-hover-bg);
 }
-li.pageNum.active span {
+li.pageNum.active button {
 	color: #f4f4f4;
 }
-li.pageNum.active:hover span {
+li.pageNum.active:hover button {
 	color: #333333;
 }
 

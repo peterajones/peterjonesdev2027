@@ -16,22 +16,27 @@ export default function Pages({ usersPerPage, totalUsers, getPage, isActive, cur
   }
 
   return (
-    <div className={styles.pageNumbers}>
+    <nav className={styles.pageNumbers} aria-label="Pages">
       <ul className={styles.pageNums}>
-        {pageNumbers.map((pageNumber) => (
-          <li
-            key={pageNumber}
-            onClick={() => getPage(pageNumber)}
-            className={
-              currentPage === pageNumber && isActive
-                ? `${styles.pageNum} ${styles.active}`
-                : styles.pageNum
-            }
-          >
-            <span>{pageNumber}</span>
-          </li>
-        ))}
+        {pageNumbers.map((pageNumber) => {
+          const current = currentPage === pageNumber && isActive;
+          return (
+            <li key={pageNumber} className={current ? `${styles.pageNum} ${styles.active}` : styles.pageNum}>
+              {/* A real button, so the page numbers can be reached with Tab
+                  and used with Enter or Space. Its ::before stretches over
+                  the whole <li>, which keeps the full box clickable. */}
+              <button
+                type="button"
+                aria-label={`Page ${pageNumber}`}
+                aria-current={current ? 'page' : undefined}
+                onClick={() => getPage(pageNumber)}
+              >
+                {pageNumber}
+              </button>
+            </li>
+          );
+        })}
       </ul>
-    </div>
+    </nav>
   );
 }
