@@ -29,7 +29,16 @@ export default function CodeBlocks({ files, panel }: Props) {
       {files.map((file) => (
         <Fragment key={file.name}>
           <div className="code-header">{file.name}</div>
-          <SyntaxHighlighter language={file.language} style={atomDark}>
+          {/* Focusable so keyboard users can scroll a wide block sideways;
+              named after its file. (Extra props reach the <pre>.) The closed
+              panel is inert, so these leave the tab order with it. */}
+          <SyntaxHighlighter
+            language={file.language}
+            style={atomDark}
+            tabIndex={0}
+            role="region"
+            aria-label={`${file.name} source`}
+          >
             {file.code}
           </SyntaxHighlighter>
         </Fragment>

@@ -57,6 +57,14 @@ section.code {
 section.code pre {
 	border-radius: 0px !important;
 }
+/* The blocks take focus so they can be scrolled by keyboard (CodeBlocks).
+   The ring is inset: section.code scrolls, which clips anything drawn
+   outside the <pre>. On the block's #1d1f21 the on-dark pair is 8.55:1
+   (light) and 4.89:1 (dark). */
+section.code pre:focus-visible {
+	outline: 2px solid var(--color-focus-on-dark);
+	outline-offset: -2px;
+}
 .code-header {
 	position: relative;
 	text-align: right;

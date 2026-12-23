@@ -10,7 +10,7 @@ _Single source of truth for unfinished work in this project. Tick an item when i
 
 ## Later
 - [ ] Dark-theme focus ring is under 3:1 on lighter dark surfaces: 2.79:1 on `#464646` (pagination cards, rollup counter), 2.60:1 on the currency converter's blue, 2.49:1 on the password generator's purple panel (its buttons, checkboxes and slider); the contact Send button shows a colour change instead of a ring (1.58:1). Adjust `--color-focus`'s dark value or override per surface (audit #4 correction) (from: Claude, 2026-12-22)
-- [ ] Make open code blocks focusable so they can be scrolled by keyboard (audit #8) (from: Claude, accessibility audit 2026-12-22)
+- [x] Make open code blocks focusable so they can be scrolled by keyboard (audit #8) (from: Claude, accessibility audit 2026-12-22)
 - [ ] Add a `<main>` landmark and a skip link in BaseLayout; add `<h1>`s to news feed pages and contact; fix heading-level skips on 5 project pages (audit #9, #10) (from: Claude, accessibility audit 2026-12-22)
 - [ ] Announce the contact form's success and error messages (`role="status"`/`role="alert"`), and expose the theme toggle's state (audit #11, #12) (from: Claude, accessibility audit 2026-12-22)
 

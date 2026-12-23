@@ -91,3 +91,42 @@ for (const project of projects) {
     });
   });
 }
+
+// The open code panel's blocks scroll sideways, so keyboard users must be
+// able to focus them to scroll (audit #8). Each is a named region with a
+// visible focus ring.
+for (const project of projects) {
+  test(`/projects/${project}: open code blocks take focus and scroll by keyboard`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'keyboard checks: run once, in the desktop project');
+    await page.route(/maps\.googleapis\.com|maps\.gstatic\.com|openweathermap|exchangerate|jsonplaceholder/, (r) => r.abort());
+    await page.goto(`/projects/${project}`);
+    await page.getByRole('button', { name: 'Read more...' }).click();
+    await page.locator('.code-description-open').getByRole('button', { name: 'Show me the code' }).click();
+
+    const blocks = page.locator('.code.is-open pre');
+    const count = await blocks.count();
+    expect(count).toBeGreaterThan(0);
+    let scrolled = 0;
+    for (let i = 0; i < count; i++) {
+      const block = blocks.nth(i);
+      await expect(block).toHaveAttribute('tabindex', '0');
+      await expect(block).toHaveAccessibleName(/\S/);
+      // The ring must actually be painted (a scroll container clips an
+      // outset outline), so the focused block must look different.
+      await block.scrollIntoViewIfNeeded();
+      const before = await block.screenshot();
+      await page.keyboard.press('Shift');
+      await block.focus();
+      await expect(block).toBeFocused();
+      await expect(block).toHaveCSS('outline-style', 'solid');
+      expect(Buffer.compare(before, await block.screenshot()), `block ${i}: no visible focus ring`).not.toBe(0);
+      // Where a block is wider than its box, the arrow keys scroll it.
+      if (await block.evaluate((el) => el.scrollWidth > el.clientWidth)) {
+        for (let k = 0; k < 10; k++) await page.keyboard.press('ArrowRight');
+        await expect.poll(() => block.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+        scrolled++;
+      }
+    }
+    testInfo.annotations.push({ type: 'scrolled', description: `${scrolled} of ${count} blocks overflow and scrolled` });
+  });
+}

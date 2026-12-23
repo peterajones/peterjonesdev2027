@@ -12,7 +12,7 @@ Use port **4321** specifically. The Google Maps API key is referrer-restricted, 
 
 The visual suite only screenshots each route at rest — closed panels, no hover, no typed input. It never captured the states below, so check them by hand against the live site:
 
-- Each project's code panel open (E1–E4's widgets plus the other four: js-clock, pizza-pie, rollup-counter, checkbox-styling)
+- Each project's code panel open (E1–E4's widgets plus the other four: js-clock, pizza-pie, rollup-counter, checkbox-styling). By keyboard: Tab into a code block, see the inset ring, and scroll a wide one with the arrow keys
 - Navbar "Latest Updates" modal open: by mouse and by keyboard (Enter on the bell, Tab through, Escape, the × button; focus returns to the bell)
 - Currency converter: add-currency list open, and the base-currency select open
 - Pizza pie: choose slices, then "Start Over" (hover, dark theme)
