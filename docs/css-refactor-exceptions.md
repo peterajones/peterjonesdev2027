@@ -20,7 +20,7 @@ The visual suite only screenshots each route at rest — closed panels, no hover
 - Pagination: page 2, and hover over the page numbers
 - Checkbox styling: toggle each checkbox
 - Rollup counter: increment, reset
-- Weather app: search a valid city, search an invalid city, hover the credit link (autocomplete suggestions can't be verified locally)
+- Weather app: search a valid city, search an invalid city, hover the credit link (autocomplete suggestions can't be verified locally). By keyboard: type a city and press Enter; with suggestions showing, arrow keys move the highlight, Enter picks, Escape closes
 - Contact form: focus each field
 - Theme toggle on several pages, then a throttled (Slow 3G) reload in dark mode — confirm no flash of the wrong theme
 

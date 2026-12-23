@@ -105,11 +105,16 @@ input[type='submit'].weatherGoBtn {
 	margin-top: 4px;
 	color: #282828;
 }
+/* White rows with the highlight colour the old inline mouseenter handlers
+   set; the highlight now follows the arrow keys as well as the mouse. */
 .suggestionItem {
 	padding: 10px 0px;
+	background-color: #ffffff;
+	cursor: pointer;
 }
-.suggestionItem:hover {
-	padding: 10px 0px;
+.suggestionItem.active {
+	background-color: rgba(51, 89, 153, 0.75);
+	color: #ffffff;
 }
 .forecastOutput {
 	position: relative;

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import styles from './WeatherApp.module.css';
 
 declare global {
@@ -36,6 +36,11 @@ export default function WeatherApp() {
   });
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
+  // The suggestion highlighted with the arrow keys (-1: none). Focus stays
+  // in the input; aria-activedescendant tells screen readers which option
+  // is current (the ARIA combobox pattern).
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const listboxId = useId();
   // Holds the `places` library namespace (window.google.maps.places) once
   // it's ready, rather than a service instance — the new API is a set of
   // static/class methods, not an object you construct once and reuse.
@@ -103,6 +108,7 @@ export default function WeatherApp() {
 
         setSuggestions(results ?? []);
         setShowSuggestions((results ?? []).length > 0);
+        setActiveIndex(-1);
       } catch (err) {
         console.error('Autocomplete request failed:', err);
         console.error('This usually indicates:');
@@ -122,6 +128,7 @@ export default function WeatherApp() {
   const handleSelect = async (suggestion: Suggestion) => {
     setAddress(suggestion.placePrediction.text.text);
     setShowSuggestions(false);
+    setActiveIndex(-1);
 
     try {
       const place = suggestion.placePrediction.toPlace();
@@ -131,6 +138,25 @@ export default function WeatherApp() {
       }
     } catch (err) {
       console.error('Failed to fetch place details:', err);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    const open = showSuggestions && suggestions.length > 0;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!suggestions.length) return;
+      e.preventDefault();
+      if (!open) setShowSuggestions(true);
+      const step = e.key === 'ArrowDown' ? 1 : -1;
+      setActiveIndex((i) => (i + step + suggestions.length) % suggestions.length);
+    } else if (e.key === 'Enter' && open && activeIndex >= 0) {
+      // Pick the highlighted suggestion instead of submitting the form.
+      e.preventDefault();
+      handleSelect(suggestions[activeIndex]);
+    } else if (e.key === 'Escape' && open) {
+      e.preventDefault();
+      setShowSuggestions(false);
+      setActiveIndex(-1);
     }
   };
 
@@ -258,32 +284,47 @@ export default function WeatherApp() {
         Weather App <span className={styles.tagline}>with 5 day forecast</span>
       </h1>
       <div className={styles.searchSection}>
-        <div className={styles.searchInputs}>
+        {/* A form, so Enter in the input searches as the Go button does. */}
+        <form
+          className={styles.searchInputs}
+          role="search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            setShowSuggestions(false);
+            getData();
+          }}
+        >
           <input
             value={address}
             onChange={handleInputChange}
             onClick={handleClick}
+            onKeyDown={handleKeyDown}
+            onBlur={() => setShowSuggestions(false)}
             placeholder="Enter a City ..."
             className={styles.weatherSearchInput}
-            aria-label="weather-search-input"
+            aria-label="City"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={showSuggestions}
+            aria-controls={listboxId}
+            aria-activedescendant={showSuggestions && activeIndex >= 0 ? `${listboxId}-${activeIndex}` : undefined}
+            autoComplete="off"
           />
-          <input className={styles.weatherGoBtn} type="submit" value="Go!" onClick={getData} />
-        </div>
+          <input className={styles.weatherGoBtn} type="submit" value="Go!" />
+        </form>
         {showSuggestions && (
-          <div className={styles.autocompleteDropdownContainer}>
-            {suggestions.map((suggestion) => (
+          <div className={styles.autocompleteDropdownContainer} role="listbox" id={listboxId} aria-label="Cities">
+            {suggestions.map((suggestion, i) => (
               <div
                 key={suggestion.placePrediction.placeId}
-                className={styles.suggestionItem}
-                style={{ backgroundColor: '#ffffff', cursor: 'pointer' }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = 'rgba(51, 89, 153,0.75)';
-                  e.currentTarget.style.color = '#ffffff';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = '#ffffff';
-                  e.currentTarget.style.color = 'initial';
-                }}
+                id={`${listboxId}-${i}`}
+                role="option"
+                aria-selected={i === activeIndex}
+                className={i === activeIndex ? `${styles.suggestionItem} ${styles.active}` : styles.suggestionItem}
+                // mousedown would blur the input (closing the list) before
+                // the click lands; keep focus in the input instead.
+                onMouseDown={(e) => e.preventDefault()}
+                onMouseEnter={() => setActiveIndex(i)}
                 onClick={() => handleSelect(suggestion)}
               >
                 <span>{suggestion.placePrediction.text.text}</span>
