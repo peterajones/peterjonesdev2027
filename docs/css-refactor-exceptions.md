@@ -13,7 +13,7 @@ Use port **4321** specifically. The Google Maps API key is referrer-restricted, 
 The visual suite only screenshots each route at rest — closed panels, no hover, no typed input. It never captured the states below, so check them by hand against the live site:
 
 - Each project's code panel open (E1–E4's widgets plus the other four: js-clock, pizza-pie, rollup-counter, checkbox-styling)
-- Navbar "Latest Updates" modal open
+- Navbar "Latest Updates" modal open: by mouse and by keyboard (Enter on the bell, Tab through, Escape, the × button; focus returns to the bell)
 - Currency converter: add-currency list open, and the base-currency select open
 - Pizza pie: choose slices, then "Start Over" (hover, dark theme)
 - Password generator: Generate, Copy, and toggle the settings
@@ -150,3 +150,10 @@ Each entry is `E<n>` and records:
 - **Commit:** see `git log --oneline -- src/components/projects/random-password-generator/PasswordGenerator.module.css`
 - **Approval:** approved (Peter, 2026-10-02)
 
+### E15: Latest Updates modal — close button
+
+- **Where:** any page, open the navbar bell modal, either theme, any width. Closed in every screenshot, so the gate shows zero diff.
+- **What changed and why:** the modal is now a native `<dialog>` (accessibility audit #2), and keyboard users need a visible way out besides Escape, so a × button sits at the top right of the modal, in the title tab's colour (`--color-modal-title-bg`). 28px square; 24px on small phones held sideways, where the title is shorter. Everything else about the open modal is unchanged: screenshots of it open at 1280×800, 390×844, 320×568, 844×390 and 667×375 in both themes, before and after, differ only in the button's 28×28 square, and the opening and closing animations are the same.
+- **What to look for:** the × is level with the "Latest Updates" tab, clear of the panel below it, and closes the modal. Opened from the keyboard, it has focus first and shows the focus ring.
+- **Commit:** see `git log --oneline -- src/components/Navbar.astro`
+- **Approval:** pending
