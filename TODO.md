@@ -5,7 +5,6 @@ _Single source of truth for unfinished work in this project. Tick an item when i
 ## Next
 - [ ] Write some blog posts: the blog has only the "Hello world" post from September 2026 (from: Peter, 2026-12-14)
 - [ ] Cut peterjones.dev over from Netlify to the Coolify deployment in late Dec 2026 / early Jan 2027, moving DNS to Hover: checklist in ~/Projects/deployment-notes.md (from: README.md)
-- [x] Rebuild the Latest Updates modal on a native `<dialog>`: its closed links are 8 invisible tab stops on every page, and when open it has no focus trap, Escape or close button (audit #2) (from: Claude, accessibility audit 2026-12-22)
 - [ ] Make the collapsed description/code panels on the 8 project pages `inert` while closed, and add `aria-expanded` to their toggles (audit #3) (from: Claude, accessibility audit 2026-12-22)
 
 ## Later
