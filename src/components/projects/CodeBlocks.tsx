@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { atomDark } from 'react-syntax-highlighter/dist/cjs/styles/prism';
+import type { usePanel } from './usePanel';
 
 // The "Show me the code" panel every project widget shares: the original
 // HTML/CSS/JS iteration of the demo, one highlighted block per file. Each
@@ -13,13 +14,15 @@ export interface CodeFile {
 
 interface Props {
   files: CodeFile[];
-  open: boolean;
-  onToggle: () => void;
+  // The widget's "Show me the code" panel state (usePanel): it is inert while
+  // closed, and both toggles report it.
+  panel: ReturnType<typeof usePanel>;
 }
 
-export default function CodeBlocks({ files, open, onToggle }: Props) {
+export default function CodeBlocks({ files, panel }: Props) {
+  const { open } = panel;
   return (
-    <section className={open ? 'code is-open' : 'code is-closed'}>
+    <section className={open ? 'code is-open' : 'code is-closed'} {...panel.panelProps}>
       <p>
         The code displayed below is from my original iteration in HTML, CSS and JS.
       </p>
@@ -33,7 +36,7 @@ export default function CodeBlocks({ files, open, onToggle }: Props) {
       ))}
       <br />
       <span className="btn-widget-code">
-        <button className="btn-toggle-code-bottom" onClick={onToggle}>
+        <button className="btn-toggle-code-bottom" {...panel.buttonProps}>
           {open ? 'Hide the code' : 'Show me the code'}
         </button>
       </span>

@@ -1,13 +1,13 @@
-import { useState } from 'react';
 import Clock from './Clock';
 import CodeBlocks from '../CodeBlocks';
+import { usePanel } from '../usePanel';
 import { codeFiles } from './codeFiles';
 import styles from './Clock.module.css';
 import '../../../styles/code-layer.css';
 
 export default function ClockWidget() {
-  const [descriptionOpen, setDescriptionOpen] = useState(false);
-  const [codeOpen, setCodeOpen] = useState(false);
+  const description = usePanel();
+  const code = usePanel();
 
   return (
     <div className={styles.root}>
@@ -15,8 +15,8 @@ export default function ClockWidget() {
         Here is a simple clock that generates the current time using the
         JavaScript <code className="inline">Date</code> object.{' '}
         <span className="btn-widget-description">
-          <button onClick={() => setDescriptionOpen((v) => !v)}>
-            {descriptionOpen ? 'Hide description' : 'Read more...'}
+          <button {...description.buttonProps}>
+            {description.open ? 'Hide description' : 'Read more...'}
           </button>
         </span>
       </p>
@@ -24,7 +24,7 @@ export default function ClockWidget() {
         <Clock />
       </div>
       <div className="code-content">
-        <div className={descriptionOpen ? 'code-description-open' : 'code-description-closed'}>
+        <div className={description.open ? 'code-description-open' : 'code-description-closed'} {...description.panelProps}>
           <br />
           <p>
             In React I have set the initial state of the component to{' '}
@@ -52,12 +52,12 @@ export default function ClockWidget() {
             </span>
           </a>
           <span className="btn-widget-code">
-            <button onClick={() => setCodeOpen((v) => !v)}>
-              {codeOpen ? 'Hide the code' : 'Show me the code'}
+            <button {...code.buttonProps}>
+              {code.open ? 'Hide the code' : 'Show me the code'}
             </button>
           </span>
         </div>
-        <CodeBlocks files={codeFiles} open={codeOpen} onToggle={() => setCodeOpen((v) => !v)} />
+        <CodeBlocks files={codeFiles} panel={code} />
       </div>
     </div>
   );

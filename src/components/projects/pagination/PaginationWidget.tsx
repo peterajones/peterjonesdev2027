@@ -1,21 +1,21 @@
-import { useState } from 'react';
 import Data from './Data';
 import CodeBlocks from '../CodeBlocks';
+import { usePanel } from '../usePanel';
 import { codeFiles } from './codeFiles';
 import styles from './Pagination.module.css';
 import '../../../styles/code-layer.css';
 
 export default function PaginationWidget() {
-  const [descriptionOpen, setDescriptionOpen] = useState(false);
-  const [codeOpen, setCodeOpen] = useState(false);
+  const description = usePanel();
+  const code = usePanel();
 
   return (
     <div className={styles.root}>
       <p style={{ paddingBottom: '30px' }}>
         Using a REST API and Google Maps in React.{' '}
         <span className="btn-widget-description">
-          <button onClick={() => setDescriptionOpen((v) => !v)}>
-            {descriptionOpen ? 'Hide description' : 'Read more...'}
+          <button {...description.buttonProps}>
+            {description.open ? 'Hide description' : 'Read more...'}
           </button>
         </span>
       </p>
@@ -23,7 +23,7 @@ export default function PaginationWidget() {
         <Data />
       </div>
       <div className="code-content">
-        <div className={descriptionOpen ? 'code-description-open' : 'code-description-closed'}>
+        <div className={description.open ? 'code-description-open' : 'code-description-closed'} {...description.panelProps}>
           <br />
           <p>
             I wanted to re-visit pagination so I took a vanilla JS project and converted it
@@ -55,12 +55,12 @@ export default function PaginationWidget() {
             </span>
           </a>
           <span className="btn-widget-code">
-            <button onClick={() => setCodeOpen((v) => !v)}>
-              {codeOpen ? 'Hide the code' : 'Show me the code'}
+            <button {...code.buttonProps}>
+              {code.open ? 'Hide the code' : 'Show me the code'}
             </button>
           </span>
         </div>
-        <CodeBlocks files={codeFiles} open={codeOpen} onToggle={() => setCodeOpen((v) => !v)} />
+        <CodeBlocks files={codeFiles} panel={code} />
       </div>
     </div>
   );

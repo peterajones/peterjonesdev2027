@@ -1,21 +1,21 @@
-import { useState } from 'react';
 import WeatherApp from './WeatherApp';
 import CodeBlocks from '../CodeBlocks';
+import { usePanel } from '../usePanel';
 import { codeFiles } from './codeFiles';
 import styles from './WeatherApp.module.css';
 import '../../../styles/code-layer.css';
 
 export default function WeatherAppWidget() {
-  const [descriptionOpen, setDescriptionOpen] = useState(false);
-  const [codeOpen, setCodeOpen] = useState(false);
+  const description = usePanel();
+  const code = usePanel();
 
   return (
     <div className={styles.root}>
       <p style={{ paddingBottom: '30px' }}>
         Get the current weather for a city of your choice. Includes a 5 day forecast.{' '}
         <span className="btn-widget-description">
-          <button onClick={() => setDescriptionOpen((v) => !v)}>
-            {descriptionOpen ? 'Hide description' : 'Read more...'}
+          <button {...description.buttonProps}>
+            {description.open ? 'Hide description' : 'Read more...'}
           </button>
         </span>
       </p>
@@ -23,7 +23,7 @@ export default function WeatherAppWidget() {
         <WeatherApp />
       </div>
       <div className="code-content">
-        <div className={descriptionOpen ? 'code-description-open' : 'code-description-closed'}>
+        <div className={description.open ? 'code-description-open' : 'code-description-closed'} {...description.panelProps}>
           <br />
           <p>This weather app with 5 day forecast uses 2 APIs:</p>
           <ol className={styles.weatherOl}>
@@ -113,12 +113,12 @@ export default function WeatherAppWidget() {
             </span>
           </a>
           <span className="btn-widget-code">
-            <button onClick={() => setCodeOpen((v) => !v)}>
-              {codeOpen ? 'Hide the code' : 'Show me the code'}
+            <button {...code.buttonProps}>
+              {code.open ? 'Hide the code' : 'Show me the code'}
             </button>
           </span>
         </div>
-        <CodeBlocks files={codeFiles} open={codeOpen} onToggle={() => setCodeOpen((v) => !v)} />
+        <CodeBlocks files={codeFiles} panel={code} />
       </div>
     </div>
   );
