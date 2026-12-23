@@ -1,4 +1,4 @@
-import { useState, type SubmitEvent } from 'react';
+import { useEffect, useRef, useState, type SubmitEvent } from 'react';
 import styles from './ContactForm.module.css';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
@@ -6,6 +6,13 @@ type Status = 'idle' | 'submitting' | 'success' | 'error';
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const thanksRef = useRef<HTMLParagraphElement>(null);
+
+  // The thank-you message replaces the form, which held focus: move focus to
+  // the message so it's read out, rather than letting it fall to the page.
+  useEffect(() => {
+    if (status === 'success') thanksRef.current?.focus();
+  }, [status]);
 
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -45,7 +52,9 @@ export default function ContactForm() {
   if (status === 'success') {
     return (
       <div className={styles.formContainer}>
-        <p>Thanks for reaching out — I'll get back to you as soon as I can.</p>
+        <p ref={thanksRef} tabIndex={-1} className={styles.thanks}>
+          Thanks for reaching out — I'll get back to you as soon as I can.
+        </p>
       </div>
     );
   }
@@ -70,7 +79,8 @@ export default function ContactForm() {
           <label htmlFor="message">Message</label>
           <textarea id="message" name="message" required></textarea>
         </p>
-        {status === 'error' && <p>{errorMessage}</p>}
+        {/* Always present, so an error that appears in it is announced. */}
+        <div role="alert">{status === 'error' && <p>{errorMessage}</p>}</div>
         <p>
           <button type="submit" className={styles.btnSubmit} disabled={status === 'submitting'}>
             {status === 'submitting' ? 'Sending…' : 'Send'}

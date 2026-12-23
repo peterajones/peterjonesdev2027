@@ -53,3 +53,8 @@
 	background-color: rebeccapurple;
 	color: #fff;
 }
+
+/* Takes focus only from the script, after sending; it needs no ring. */
+.thanks:focus {
+	outline: none;
+}
