@@ -5,7 +5,6 @@ _Single source of truth for unfinished work in this project. Tick an item when i
 ## Next
 - [ ] Write some blog posts: the blog has only the "Hello world" post from September 2026 (from: Peter, 2026-12-14)
 - [ ] Cut peterjones.dev over from Netlify to the Coolify deployment in late Dec 2026 / early Jan 2027, moving DNS to Hover: checklist in ~/Projects/deployment-notes.md (from: README.md)
-- [x] Make the pagination page numbers keyboard-operable: buttons inside the `<li>`s, `aria-current="page"`, a labelled `<nav>` (docs/accessibility-audit-2026-12.md #1) (from: Claude, accessibility audit 2026-12-22)
 - [ ] Rebuild the Latest Updates modal on a native `<dialog>`: its closed links are 8 invisible tab stops on every page, and when open it has no focus trap, Escape or close button (audit #2) (from: Claude, accessibility audit 2026-12-22)
 - [ ] Make the collapsed description/code panels on the 8 project pages `inert` while closed, and add `aria-expanded` to their toggles (audit #3) (from: Claude, accessibility audit 2026-12-22)
 
@@ -17,6 +16,5 @@ _Single source of truth for unfinished work in this project. Tick an item when i
 - [ ] Make open code blocks focusable so they can be scrolled by keyboard (audit #8) (from: Claude, accessibility audit 2026-12-22)
 - [ ] Add a `<main>` landmark and a skip link in BaseLayout; add `<h1>`s to news feed pages and contact; fix heading-level skips on 5 project pages (audit #9, #10) (from: Claude, accessibility audit 2026-12-22)
 - [ ] Announce the contact form's success and error messages (`role="status"`/`role="alert"`), and expose the theme toggle's state (audit #11, #12) (from: Claude, accessibility audit 2026-12-22)
-- [x] Run a keyboard/accessibility audit in late Nov / early Dec 2026, starting with the pagination page-number `<li>`s (from: Claude memory accessibility-audit-planned.md)
 
 ## Undecided
