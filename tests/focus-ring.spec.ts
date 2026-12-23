@@ -72,3 +72,74 @@ test.describe('focus ring contrast, light theme', () => {
     expect(contrast(ring, [53, 52, 51])).toBeGreaterThanOrEqual(3);
   });
 });
+
+// Controls that used to remove their ring (`outline: none`) or couldn't take
+// focus at all (the switches' checkboxes were display: none), audit #5.
+test.describe('every control shows a focus ring', () => {
+  test.use({ colorScheme: 'light' });
+  test.beforeEach(async ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'colour checks: run once, in the desktop project');
+  });
+
+  test('checkbox-styling: all six checkboxes are reachable by Tab and show a ring', async ({ page }) => {
+    await page.goto('/projects/checkbox-styling');
+    await page.addStyleTag({ content: '*, *::before { transition: none !important; }' });
+    const boxes = page.getByRole('checkbox');
+    await expect(boxes).toHaveCount(6);
+
+    // Tab from the top and collect the checkboxes that take focus.
+    const reached = new Set<string>();
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press('Tab');
+      // Keyed by label text: the conventional checkboxes have no id.
+      const id = await page.evaluate(() => {
+        const el = document.activeElement as HTMLInputElement | null;
+        return el?.type === 'checkbox' ? `${el.closest('form')?.className}: ${el.labels?.[0]?.textContent?.trim()}` : null;
+      });
+      if (id) {
+        reached.add(id);
+        // The ring is on the checkbox itself, or, for a switch, on the
+        // track drawn next to it.
+        const ring = await page.evaluate(() => {
+          const el = document.activeElement!;
+          const target = getComputedStyle(el).opacity === '0' ? el.nextElementSibling! : el;
+          const cs = getComputedStyle(target);
+          return { style: cs.outlineStyle, width: parseFloat(cs.outlineWidth), color: cs.outlineColor.match(/[\d.]+/g)!.map(Number).slice(0, 3) };
+        });
+        expect(ring.style, `ring on ${id}`).toBe('solid');
+        expect(ring.width, `ring on ${id}`).toBeGreaterThanOrEqual(2);
+        expect(contrast(ring.color, [255, 255, 255]), `ring on ${id}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+    expect(reached.size).toBe(6);
+  });
+
+  test('password generator: Generate and Copy show a ring on the purple panel', async ({ page }) => {
+    await page.goto('/projects/random-password-generator');
+    for (const name of ['Generate password', /copy/i]) {
+      const { ring, bg, style } = await ringAndBackground(page, page.getByRole('button', { name }));
+      expect(style, String(name)).toBe('solid');
+      expect(contrast(ring, bg), String(name)).toBeGreaterThanOrEqual(3);
+    }
+  });
+});
+
+test.describe('password generator settings', () => {
+  test.use({ colorScheme: 'light' });
+  test.beforeEach(async ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'colour checks: run once, in the desktop project');
+  });
+
+  test('the length slider and checkboxes show a ring that reads on the purple panel', async ({ page }) => {
+    await page.goto('/projects/random-password-generator');
+    const controls = [page.getByRole('slider'), ...(await page.getByRole('checkbox').all())];
+    expect(controls.length).toBeGreaterThan(1);
+    for (const control of controls) {
+      const { ring, bg, style } = await ringAndBackground(page, control);
+      expect(style).toBe('double');
+      // The panel is #663399 (rgb 102, 51, 153).
+      expect(bg).toEqual([102, 51, 153]);
+      expect(contrast(ring, bg)).toBeGreaterThanOrEqual(3);
+    }
+  });
+});

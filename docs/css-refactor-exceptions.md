@@ -166,3 +166,11 @@ Each entry is `E<n>` and records:
 - **Commit:** see `git log --oneline -- src/styles/tokens.css`
 - **Approval:** pending
 
+### E17: Focus rings restored on the checkbox demo and the password generator; checkbox labels 5px further from the box on desktop
+
+- **Where:** `/projects/checkbox-styling` and `/projects/random-password-generator`, either theme. The 2 desktop baselines for checkbox-styling were updated in the same commit (the phone ones didn't change).
+- **What changed and why:** accessibility audit #5. The conventional checkboxes and the generator's Generate and Copy buttons removed their focus ring with `outline: none`; the styled switches' real checkboxes were `display: none`, so they couldn't be reached by keyboard or found by screen readers at all. All now show the site's ring on `:focus-visible` (the switches on their track). The generator's slider and checkboxes keep their 5px double ring but in `--color-focus` instead of red, which was 2.1:1 on the purple panel (the panel's bright amber is 4.34:1 in light mode). For the conventional checkboxes to have room for a ring, each input is now 13px wide (the square the browser draws) instead of 24px, positioned so the box itself stays put; the browser anti-aliases the native box very slightly differently at that width (no shift, measured). Scaled 1.5×, the box left only ~2px before its label, so on desktop each label sits 5px further right; on phones the existing 30px gap was kept.
+- **What to look for:** Tab through the checkbox demo: all six controls take focus and show a ring, the switches' around the track; Space toggles a switch. On desktop the conventional labels are 5px further from their boxes, and a ring clears its label by ~2.75px. In the generator, Generate and Copy keep their red focus background and now show the ring too.
+- **Commit:** see `git log --oneline -- src/components/projects/checkbox-styling/CheckboxStyling.module.css`
+- **Approval:** pending
+

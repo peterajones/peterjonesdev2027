@@ -48,15 +48,23 @@
 	line-height: 3;
 }
 
+/* As wide as the 13px square the browser draws, so the focus ring hugs the
+   visible box instead of a 24px one that ran into the label. The left
+   margin keeps the box where a 24px input put it (4px + 5.5px). The right
+   margin is 5px more than that box gave the label: scaled 1.5x, the box
+   left only ~2px before the text, too little for a ring. */
 .checkboxes input.checkboxInput {
-	width: 24px;
+	width: 13px;
+	margin-left: 9.5px;
+	margin-right: 10.5px;
 	transform: scale(1.5);
 	display: inline-block;
 	cursor: pointer;
 }
 
-.checkboxes input.checkboxInput:focus {
-	outline: none;
+.checkboxes input.checkboxInput:focus-visible {
+	outline: 2px solid var(--color-focus);
+	outline-offset: 1px;
 }
 
 .switches {
@@ -114,17 +122,30 @@
 	background-color: #fff;
 }
 
+/* The switch is drawn by the <span>; the real checkbox is hidden visually
+   but not with display: none, which took it out of the tab order and away
+   from screen readers. The ring goes on the track instead. */
 .form2 label input {
-	display: none;
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+.switches label input:focus-visible + span {
+	outline: 2px solid var(--color-focus);
+	outline-offset: 3px;
 }
 
+/* 30px on phones, plus the 5.5px the narrower box gives back (above). */
 @media only screen and (max-width: 600px) {
 	.checkboxes input.checkboxInput {
-		margin-right: 30px;
+		margin-right: 35.5px;
 	}
 }
 @media only screen and (orientation: landscape) and (max-height: 500px) {
 	.checkboxes input.checkboxInput {
-		margin-right: 30px;
+		margin-right: 35.5px;
 	}
 }
