@@ -37,6 +37,23 @@ test.describe('homepage accessibility', () => {
     }
   });
 
+  // DMS stopped taking beta signups in December 2026: the card's screenshot
+  // now shows the landing page's Get in touch section, and the card links to
+  // the site rather than offering a beta invite.
+  test('the Dead Man\'s Switch card describes the current site, not the beta', async ({ page }) => {
+    const card = page.locator('.cards .card').filter({
+      has: page.getByRole('heading', { level: 3, name: "Dead Man's Switch" }),
+    });
+    await expect(card).toHaveCount(1);
+    await expect(card.getByRole('img')).toHaveAccessibleName(
+      "Dead Man's Switch home page with its Get in touch section",
+    );
+    const link = card.getByRole('link');
+    await expect(link).toHaveAccessibleName('Visit the website');
+    await expect(link).toHaveAttribute('href', 'https://deadmansswitch.cloud');
+    await expect(card).not.toContainText(/beta|invite/i);
+  });
+
   test('the text logo is a link home with an accessible name', async ({ page }) => {
     const logo = page.locator('nav .logo-text');
     await expect(logo).toHaveAttribute('href', '/');
