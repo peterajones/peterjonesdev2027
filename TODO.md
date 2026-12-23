@@ -8,7 +8,6 @@ _Single source of truth for unfinished work in this project. Tick an item when i
 
 ## Later
 - [ ] Dark-theme focus ring is under 3:1 on lighter dark surfaces: 2.79:1 on `#464646` (pagination cards, rollup counter), 2.60:1 on the currency converter's blue, 2.49:1 on the password generator's purple panel (its buttons, checkboxes and slider); the contact Send button shows a colour change instead of a ring (1.58:1). Adjust `--color-focus`'s dark value or override per surface (audit #4 correction) (from: Claude, 2026-12-22)
-- [x] Restore focus rings on the checkbox-styling checkboxes and the password generator's two buttons, which set `outline: none` (audit #5) (from: Claude, accessibility audit 2026-12-22)
 - [ ] Weather app search: a `<form>` so Enter works, a real label, keyboard-selectable suggestions (audit #6) (from: Claude, accessibility audit 2026-12-22)
 - [ ] Fix text contrast: currency converter add button 2.69:1, weather heading and tagline in dark mode 2.52:1 (audit #7) (from: Claude, accessibility audit 2026-12-22)
 - [ ] Make open code blocks focusable so they can be scrolled by keyboard (audit #8) (from: Claude, accessibility audit 2026-12-22)
