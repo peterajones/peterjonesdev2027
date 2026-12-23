@@ -261,7 +261,9 @@
 
 	.currencyAddBtn {
 		position: relative;
-		background-color: #00b386;
+		/* White on the old #00b386 was 2.69:1; the label is large bold text, so
+		   it needs 3:1. This was the hover green (3.62:1); hover goes darker. */
+		background-color: #009973;
 		color: #fff;
 		padding: 1rem;
 		font-size: 1.2rem;
@@ -274,7 +276,7 @@
 		font-family: 'Montserrat', sans-serif;
 
 		&:hover {
-			background-color: #009973;
+			background-color: #008564;
 		}
 
 		svg.arrowLeftIcon {

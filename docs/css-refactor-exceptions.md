@@ -174,3 +174,11 @@ Each entry is `E<n>` and records:
 - **Commit:** see `git log --oneline -- src/components/projects/checkbox-styling/CheckboxStyling.module.css`
 - **Approval:** pending
 
+### E18: Readable text in the currency converter's add button and the weather widget (dark teal in dark mode)
+
+- **Where:** `/projects/currency-converter`, either theme (the "Add Currency" button). `/projects/weather-app`, dark theme (the whole widget), and either theme after a search (the "Powered by OpenWeatherMap" credit, the error message). The 6 affected baselines (currency converter in both themes and the weather app in dark, at both widths) were updated in the same commit; light-mode weather didn't change at rest.
+- **What changed and why:** accessibility audit #7. White text on the add button's `#00b386` was 2.69:1, under the 3:1 its large bold label needs: the button now uses the old hover green `#009973` (3.62:1), and hover goes to `#008564` (4.63:1). In dark mode every piece of text in the weather widget was 2.52:1 on its cyan (`rgba(0, 201, 255, 0.75)` over the page, painted `#12a8d1`), which only showed once a search filled in the results: `--color-weather-bg` is now `#0d7996`, the lightest shade of that cyan where its white text reaches 4.5:1 (4.55:1). The credit was faded with `opacity: 0.75` (4.18:1 light, 3.55:1 dark): it is now full strength, `#f4f4f4` in dark mode, and underlines on hover instead of turning amber or purple, which failed on this background. The error message's `#ff0000` (2.98:1 light, 1.44:1 dark) is `#b00000` in light and white in dark, via `--color-weather-error`.
+- **What to look for:** a slightly deeper green "Add Currency" button; a deeper teal weather widget in dark mode; a darker, unfaded credit. axe's contrast rule finds nothing in either widget, in both themes, with results, with the error, and with the currency list open.
+- **Commit:** see `git log --oneline -- src/components/projects/weather-app/WeatherApp.module.css`
+- **Approval:** pending
+

@@ -158,14 +158,16 @@ input[type='submit'].weatherGoBtn {
 	position: relative;
 	top: 24px;
 }
+/* The credit was faded with opacity: 0.75, which took it under 4.5:1
+   (4.18:1 light, 3.55:1 dark). Full strength now; hover underlines rather
+   than switching to a colour that fails on this background. */
 .widgetLeftMenu__links span {
 	font-weight: 600;
 	color: var(--color-weather-credit);
-	opacity: 0.75;
 	font-size: 0.85rem;
 }
 .widgetLeftMenu__links a:hover {
-	color: var(--color-weather-credit-hover);
+	text-decoration: underline;
 }
 .widgetLeftMenu__link:before {
 	content: '';
@@ -180,13 +182,13 @@ input[type='submit'].weatherGoBtn {
 	font-weight: 600;
 	color: var(--color-weather-credit);
 	text-decoration: none;
-	opacity: 0.75;
 	font-size: 0.85rem;
 }
 p.errorMsg {
 	margin-top: 40px;
 	text-align: center;
-	color: #ff0000;
+	/* #ff0000 was 2.98:1 (light) and 1.44:1 (dark) on the widget. */
+	color: var(--color-weather-error);
 	font-weight: 600;
 }
 footer.weatherFooter {

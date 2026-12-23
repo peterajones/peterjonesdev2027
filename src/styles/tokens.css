@@ -88,11 +88,13 @@
 	--color-home-button-text: #1f1a14;
 
 	/* Weather app */
-	--color-weather-bg: light-dark(rgba(19, 146, 180, 0.25), rgba(0, 201, 255, 0.75));
+	/* Dark: a deeper teal, so the widget's white text reaches 4.5:1. The old
+	   rgba(0, 201, 255, 0.75) over the page came out #12a8d1, 2.52:1. */
+	--color-weather-bg: light-dark(rgba(19, 146, 180, 0.25), #0d7996);
 	--color-weather-text: light-dark(rgba(56, 56, 57, 0.85), #f4f4f4);
 	--color-weather-conditions: light-dark(#484848, #f4f4f4);
-	--color-weather-credit: light-dark(#484848, #282828);
-	--color-weather-credit-hover: light-dark(#ffa804, #4c0295);
+	--color-weather-credit: light-dark(#484848, #f4f4f4);
+	--color-weather-error: light-dark(#b00000, #ffffff);
 }
 
 :root[data-theme="dark"] {
