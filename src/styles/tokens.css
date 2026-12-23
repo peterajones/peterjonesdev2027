@@ -24,6 +24,13 @@
 	/* Links and accents */
 	--color-accent: light-dark(rebeccapurple, #ffa804);
 	--color-link-hover: light-dark(#ffa804, #e43af4);
+	/* Keyboard focus ring. Needs 3:1 against what surrounds it (WCAG
+	   1.4.11): #a35f00 is 5.01:1 on white, where the link-hover amber was
+	   1.93:1. The few dark panels inside the light theme (currency
+	   converter, password generator) set --color-focus to the -on-dark
+	   value instead, where the bright amber passes and the dark one doesn't. */
+	--color-focus: light-dark(#a35f00, #e43af4);
+	--color-focus-on-dark: light-dark(#ffa804, #e43af4);
 	--color-news-title: light-dark(#047fa5, #ffa804);
 	--color-icon-hover: light-dark(#ff0000, #ff7272);
 

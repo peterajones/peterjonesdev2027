@@ -157,3 +157,12 @@ Each entry is `E<n>` and records:
 - **What to look for:** the × is level with the "Latest Updates" tab, clear of the panel below it, and closes the modal. Opened from the keyboard, it has focus first and shows the focus ring.
 - **Commit:** see `git log --oneline -- src/components/Navbar.astro`
 - **Approval:** pending
+
+### E16: Keyboard focus ring — darker amber in light mode; the logo's ring drawn inside
+
+- **Where:** any page, light theme, Tab to any link or button. The logo's change shows in both themes. Focus states aren't in the screenshots, so the gate shows zero diff.
+- **What changed and why:** the light-mode ring was the link-hover amber `#ffa804`, 1.93:1 on white, under the 3:1 a focus indicator needs (WCAG 1.4.11; accessibility audit #4). It now uses a new `--color-focus` token, `#a35f00` in light mode (5.01:1 on white). Dark mode keeps `#e43af4`. The dark panels inside the light theme (currency converter, password generator) and the Latest Updates × button, which sits on the dark overlay, keep the bright amber through `--color-focus-on-dark`, since the darker amber fails there (1.75:1 on the converter's blue). The logo fills the navbar's height, so its ring, 3px outside, was cut off at the top of the window and drawn over the nav's shadow at the bottom; it is now drawn 2px inside the logo's edge.
+- **What to look for:** a darker, browner amber ring in light mode; unchanged bright amber inside the converter, the password generator and on the modal's ×; the logo's ring fully visible, just inside its edge. Measured by screenshotting all 249 focusable controls on 16 routes plus the open modal, focused and unfocused, and comparing: in light mode every ring is 3:1 or better, except the password generator's two buttons, which have no ring at all (`outline: none`, audit #5).
+- **Commit:** see `git log --oneline -- src/styles/tokens.css`
+- **Approval:** pending
+

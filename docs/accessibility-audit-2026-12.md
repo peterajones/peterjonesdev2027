@@ -80,6 +80,13 @@ panel when closed, keeping the transition. Add `aria-expanded` and
 need 3:1 against what's next to them (WCAG 1.4.11). The dark ring
 (`#e43af4`) passes: 3.74:1 on `#333333`, 3.21:1 on the homepage cards.
 
+**Correction (2026-12-22, measured while fixing this):** the dark ring does
+not pass everywhere. Screenshotting every control focused and unfocused
+found it under 3:1 on dark mode's lighter surfaces: 2.79:1 on `#464646`
+(pagination cards, rollup counter), 2.60:1 on the currency converter's
+blue. The contact form's Send button changes colour on focus instead of
+showing a ring (1.58:1). These have their own TODO item.
+
 **Fix:** a dedicated `--color-focus` token whose light value is dark enough
 (the homepage's link colour `#1c1c1e`, or a darker amber such as `#a35f00`,
 5.01:1 on white), leaving `--color-link-hover` alone.

@@ -318,6 +318,13 @@ const updates = await Promise.all(
     text-decoration: none;
     color: var(--color-text);
   }
+  /* The logo fills the nav's height, so the site's usual ring 3px outside
+     it was cut off at the top of the window and drawn over the nav's
+     shadow at the bottom. Inside the edge it sits on the nav's own
+     background. */
+  .logo-text:focus-visible {
+    outline-offset: -2px;
+  }
   .logo-name {
     font-family: "Source Serif 4", Georgia, serif;
     font-size: 36px;
@@ -367,6 +374,9 @@ const updates = await Promise.all(
     background-color: rgba(0, 0, 0, 0.87);
   }
   .updates-close {
+    /* Sits on the dark overlay, not the panel: the bright focus ring
+       (tokens.css). The links in the panel keep the usual one. */
+    --color-focus: var(--color-focus-on-dark);
     position: absolute;
     top: 10px;
     right: 10px;
